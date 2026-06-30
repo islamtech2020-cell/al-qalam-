@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Qalam Digital - Pen Baca Al-Quran Terbaik di Malaysia</title>
+    <meta name="description" content="Pen baca Al-Quran digital dengan teknologi terkini. Mudah belajar Al-Quran, bersijil Halal. Promosi khas!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a6d4a;
+            --primary-light: #2a8d5f;
+            --gold: #c5a028;
+            --gold-light: #f0d060;
+            --bg: #faf8f0;
+            --bg-card: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #666666;
+            --border: #e8e0d0;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--gold-light); }
+        .nav-cta {
+            background: var(--gold);
+            color: var(--primary) !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700 !important;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+        .nav-cta:hover { background: var(--gold-light); }
+        .mobile-toggle { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d4d32 60%, #0a3a25 100%);
+            color: white;
+            padding: 80px 24px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(197,160,40,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero h1 .highlight { color: var(--gold-light); }
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary { background: var(--gold); color: var(--primary); }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(197,160,40,0.4); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+        /* Product showcase */
+        .hero-product { position: relative; display: flex; justify-content: center; }
+        .product-showcase {
+            width: 380px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+        }
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(145deg, #f5f0e0 0%, #e8dcc0 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-image::after {
+            content: 'Al-Qalam Pen';
+            position: absolute;
+            bottom: 16px;
+            left: 0;
+            right: 0;
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+        .product-price { font-size: 36px; font-weight: 800; color: var(--gold-light); margin-bottom: 4px; }
+        .product-price-old { font-size: 16px; color: rgba(255,255,255,0.5); text-decoration: line-through; margin-bottom: 16px; }
+        .product-rating { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--gold-light); font-size: 14px; margin-bottom: 16px; }
+        .stock-badge { display: inline-block; background: rgba(76,175,80,0.2); color: #81c784; padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+
+        /* COUNTDOWN */
+        .countdown-bar {
+            background: linear-gradient(90deg, var(--gold) 0%, #d4b030 100%);
+            color: var(--primary);
+            padding: 16px 24px;
+            text-align: center;
+        }
+        .countdown-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .countdown-text { font-weight: 700; font-size: 16px; }
+        .countdown-timer { display: flex; gap: 8px; align-items: center; }
+        .countdown-block {
+            background: var(--primary);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 20px;
+            min-width: 48px;
+            text-align: center;
+        }
+        .countdown-label { font-size: 10px; font-weight: 500; display: block; opacity: 0.7; }
+
+        /* SECTIONS */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+        .section-header { text-align: center; margin-bottom: 56px; }
+        .section-tag {
+            display: inline-block;
+            background: rgba(26,109,74,0.08);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .section-header h2 { font-size: 40px; font-weight: 800; color: var(--text); margin-bottom: 16px; letter-spacing: -0.5px; }
+        .section-header p { font-size: 17px; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .feature-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        /* PRODUCTS */
+        .products-section { background: white; }
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .product-card .badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 2;
+        }
+        .badge-hot { background: var(--gold); color: var(--primary); }
+        .badge-new { background: #0d8a3c; color: white; }
+        .product-img {
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+        .product-img-1 { background: linear-gradient(145deg, #f5f0e0, #e8dcc0); }
+        .product-img-2 { background: linear-gradient(145deg, #e8f0e0, #d0e0c0); }
+        .product-img-3 { background: linear-gradient(145deg, #f0e8f5, #e0d0e8); }
+        .product-info { padding: 24px; }
+        .product-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .product-info .desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+        .product-info .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .product-info .price { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .product-info .price-old { font-size: 14px; color: var(--text-muted); text-decoration: line-through; }
+        .product-info .btn { width: 100%; justify-content: center; padding: 14px; font-size: 15px; }
+
+        /* TESTIMONIALS */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .testimonial-stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; }
+        .testimonial-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .testimonial-name { font-weight: 700; font-size: 14px; }
+        .testimonial-from { font-size: 12px; color: var(--text-muted); }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d4d32 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='white' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .cta-section h2 { font-size: 40px; font-weight: 800; margin-bottom: 16px; position: relative; }
+        .cta-section p { font-size: 18px; color: rgba(255,255,255,0.8); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+        /* FOOTER */
+        .footer { background: #0a1a12; color: rgba(255,255,255,0.6); padding: 60px 24px 32px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer-brand .logo { color: white; margin-bottom: 16px; }
+        .footer-brand p { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; text-decoration: none; transition: background 0.2s;
+        }
+        .footer-social a:hover { background: rgba(255,255,255,0.15); }
+        .footer-col h4 { color: white; font-size: 15px; font-weight: 700; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--gold-light); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+        }
+        .payment-icons { display: flex; gap: 8px; font-size: 24px; }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+            cursor: pointer;
+            z-index: 200;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero p { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-product { display: none; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--primary); padding: 16px 24px; }
+            .mobile-toggle { display: block; }
+            .hero h1 { font-size: 36px; }
+            .section-header h2 { font-size: 30px; }
+        }
+        @media (max-width: 640px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .countdown-inner { flex-direction: column; gap: 12px; }
+            .hero h1 { font-size: 30px; }
+        }
+
+        /* FAQ */
+        .faq-item { margin-bottom: 16px; }
+        .faq-question {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            text-align: left;
+            font-family: inherit;
+        }
+        .faq-question:hover { border-color: var(--primary); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+        }
+        .faq-answer.open { max-height: 300px; }
+        .faq-answer p { padding: 16px 24px; font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <div class="logo-icon">📖</div>
+                Al-Qalam Digital
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#features">Ciri-ciri</a></li>
+                <li><a href="#testimonials">Ulasan</a></li>
+                <li><a href="#faq">Soalan Lazim</a></li>
+                <li><a href="https://wa.me/60123456789" class="nav-cta" id="navCta">📱 WhatsApp</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Stok Terhad - Promosi Khas 2026
+                </div>
+                <h1>Belajar Al-Quran <span class="highlight">Lebih Mudah</span> Dengan Teknologi Terkini</h1>
+                <p>Pen baca Al-Quran digital dengan skrin LCD, sokongan 25 qari terkemuka, dan terjemahan 15 bahasa. Sesuai untuk semua peringkat umur.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">🛒 Lihat Produk</a>
+                    <a href="#features" class="btn btn-secondary">📄 Ketahui Lanjut</a>
+                </div>
+            </div>
+            <div class="hero-product">
+                <div class="product-showcase">
+                    <div class="product-image">🖊️</div>
+                    <div class="product-price">RM 199</div>
+                    <div class="product-price-old">RM 299</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ 4.9/5 (2,340 ulasan)</div>
+                    <span class="stock-badge">✅ Stok Ada - Hantar 2-4 Hari</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-bar">
+        <div class="countdown-inner">
+            <span class="countdown-text">⏰ Promosi Tamat Dalam:</span>
+            <div class="countdown-timer">
+                <div class="countdown-block"><span id="days">08</span><span class="countdown-label">Hari</span></div>
+                <div class="countdown-block"><span id="hours">14</span><span class="countdown-label">Jam</span></div>
+                <div class="countdown-block"><span id="mins">32</span><span class="countdown-label">Minit</span></div>
+                <div class="countdown-block"><span id="secs">07</span><span class="countdown-label">Saat</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <span class="section-tag">🕌 Mengapa Pilih Al-Qalam</span>
+            <h2>Teknologi Terkini Untuk Pembelajaran Al-Quran</h2>
+            <p>Setiap pen kami datang dengan ciri-ciri moden yang membantu anda dan keluarga membaca Al-Quran dengan betul</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #e8f5e9; color: #2e7d32;">📺️</div>
+                <h3>Skrin LCD 2.2"</h3>
+                <p>Teks Al-Quran dipaparkan pada skrin secara serentak semasa dibaca. Bantu pembelajaran visual dan transliterasi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #fff3e0; color: #e65100;">🎙️</div>
+                <h3>25 Qari Terkemuka</h3>
+                <p>Dengar bacaan daripada qari terkenal dunia. Boleh tukar qari dengan satu klik butang.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #e3f2fd; color: #1565c0;">🌍</div>
+                <h3>15 Bahasa Terjemahan</h3>
+                <p>Termasuk Bahasa Melayu, Inggeris, Arab, Cina, dan lain-lain. Mudah fahami maksud ayat.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #fce4ec; color: #c62828;">📖</div>
+                <h3>Baca Perkataan demi Perkataan</h3>
+                <p>Teknologi "Word-by-Word" bantu belajar sebutan yang tepat. Sesuai untuk pemula.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #f3e5f5; color: #6a1b9a;">🔋</div>
+                <h3>Bateri 12 Jam</h3>
+                <p>Bateri boleh cas semula dengan USB-C. Guna berterusan sehingga 12 jam tanpa cas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: #e0f7fa; color: #00695c;">✅</div>
+                <h3>Dipercayai Pelanggan</h3>
+                <p>Dipercayai lebih 50,000 keluarga Muslim di Malaysia. Sokongan pelanggan 7 hari seminggu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section products-section" id="products">
+        <div class="section-header">
+            <span class="section-tag">🛒 Pilihan Produk</span>
+            <h2>Pilih Pen Sesuai Keperluan Anda</h2>
+            <p>Kami ada pakej lengkap dengan Al-Quran fizikal, pen digital, dan aksesori premium</p>
+        </div>
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <span class="badge badge-hot">🔥 Paling Laris</span>
+                <div class="product-img product-img-1">🖊️</div>
+                <div class="product-info">
+                    <h3>Al-Qalam Smart Pen (LCD)</h3>
+                    <div class="desc">Skrin LCD 2.2", 25 qari, 15 bahasa, bateri 12 jam, cas USB-C</div>
+                    <div class="price-row">
+                        <span class="price">RM 199</span>
+                        <span class="price-old">RM 299</span>
+                    </div>
+                    <a href="https://wa.me/60123456789?text=Saya%20nak%20beli%20Al-Qalam%20Smart%20Pen" class="btn btn-primary" id="btnProduct1">📱 Tempah via WhatsApp</a>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card">
+                <span class="badge badge-new">✨ Pakej Lengkap</span>
+                <div class="product-img product-img-2">📦</div>
+                <div class="product-info">
+                    <h3>Pakej Premium Gold Edition</h3>
+                    <div class="desc">Pen LCD + Al-Quran fizikal (A4) + Kotak hadiah mewah + Buku panduan</div>
+                    <div class="price-row">
+                        <span class="price">RM 299</span>
+                        <span class="price-old">RM 449</span>
+                    </div>
+                    <a href="https://wa.me/60123456789?text=Saya%20nak%20beli%20Pakej%20Premium%20Gold" class="btn btn-primary" id="btnProduct2">📱 Tempah via WhatsApp</a>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card">
+                <span class="badge" style="background: #e8f5e9; color: #2e7d32;">🌟 Untuk Sekolah</span>
+                <div class="product-img product-img-3">👨👩👧👦</div>
+                <div class="product-info">
+                    <h3>Al-Qalam Kids (Iqra Bundle)</h3>
+                    <div class="desc">Sesuai untuk kanak-kanak, bundle Iqra 1-6, warna-warni, tahan lasak</div>
+                    <div class="price-row">
+                        <span class="price">RM 159</span>
+                        <span class="price-old">RM 239</span>
+                    </div>
+                    <a href="https://wa.me/60123456789?text=Saya%20nak%20beli%20Al-Qalam%20Kids" class="btn btn-primary" id="btnProduct3">📱 Tempah via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="testimonials">
+        <div class="section-header">
+            <span class="section-tag">💬 Ulasan Pelanggan</span>
+            <h2>Apa Kata Mereka Yang Telah Menggunakan</h2>
+            <p>Lebih 50,000 keluarga Muslim di Malaysia telah memilih Al-Qalam</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Anak saya yang berusia 7 tahun kini boleh baca Al-Quran sendiri dengan pen ini. Sangat mudah digunakan dan skrin LCD memudahkan dia fahami maksud ayat."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">S</div>
+                    <div>
+                        <div class="testimonial-name">Pn. Sarah bt. Ahmad</div>
+                        <div class="testimonial-from">Shah Alam, Selangor</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Saya beli untuk hadiah kahwin anak saudara. Kotak hadiah yang mewah sangat menarik. Pen berfungsi dengan baik dan bacaan qari sangat jelas."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <div>
+                        <div class="testimonial-name">En. Abdullah Hassan</div>
+                        <div class="testimonial-from">Johor Bahru, Johor</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Ciri word-by-word paling saya suka. Boleh belajar sebutan perkataan demi perkataan. Servis pelanggan juga sangat membantu."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">N</div>
+                    <div>
+                        <div class="testimonial-name">Cik Nurul Huda</div>
+                        <div class="testimonial-from">Kota Bharu, Kelantan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <div class="section-header">
+            <span class="section-tag">❓ Soalan Lazim</span>
+            <h2>Apa Yang Sering Ditanya</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(0)">
+                    Adakah pen ini bersijil Halal?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" id="faq0">
+                    <p>Ya, semua produk Al-Qalam disahkan selamat dan suci untuk kegunaan umat Islam. Kami sedang dalam proses permohonan sijil JAKIM.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(1)">
+                    Berapa lamakah tempoh penghantaran?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" id="faq1">
+                    <p>Untuk Semenanjung Malaysia: 2-4 hari bekerja. Sabah & Sarawak: 5-7 hari bekerja. Kami guna servis kurier terkemuka (J&T, Pos Laju).</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(2)">
+                    Ada waranti atau tidak?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" id="faq2">
+                    <p>Ya, semua pen datang dengan waranti 12 bulan. Jika ada masalah teknikal, kami akan ganti pen baru secara PERCUMA.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(3)">
+                    Boleh bayar secara ansuran (COD)?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" id="faq3">
+                    <p>Ya, kami terima COD (Cash on Delivery) untuk kawasan Lembah Klang. Untuk luar kawasan, bayaran boleh dibuat melalui DuitNow / Maybank / Touch 'n Go.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+        <div class="section-header">
+            <span class="section-tag" style="background: rgba(255,255,255,0.15); color: white;">🎁 Tawaran Istimewa</span>
+            <h2>Dapatkan Pen Al-Qalam Hari Ini Juga!</h2>
+            <p>Promosi khas - stok sedang cepat habis. Tempah sekarang untuk harga istimewa.</p>
+        </div>
+        <div class="cta-buttons">
+            <a href="https://wa.me/60123456789?text=Salam%2C%20saya%20berminat%20dengan%20Al-Qalam%20Pen" class="btn btn-primary" style="font-size: 18px; padding: 18px 40px;" id="ctaWhatsapp">📱 Tempah Sekarang via WhatsApp</a>
+            <a href="tel:+60123456789" class="btn btn-secondary" style="font-size: 18px; padding: 18px 40px;">📞 Hubungi Kami</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo" style="color: white;">📖 Al-Qalam Digital</div>
+                    <p>Pen baca Al-Quran terkini dengan teknologi digital. Dipercayai lebih 50,000 keluarga di Malaysia.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="TikTok">📹️</a>
+                        <a href="https://wa.me/60123456789" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Produk</h4>
+                    <ul>
+                        <li><a href="#products">Al-Qalam Smart Pen</a></li>
+                        <li><a href="#products">Pakej Premium Gold</a></li>
+                        <li><a href="#products">Al-Qalam Kids</a></li>
+                        <li><a href="#">Aksesori</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Sokongan</h4>
+                    <ul>
+                        <li><a href="#">Panduan Penggunaan</a></li>
+                        <li><a href="#faq">Soalan Lazim</a></li>
+                        <li><a href="#">Polisi Pemulangan</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hubungi Kami</h4>
+                    <ul>
+                        <li>📱 WhatsApp: <a href="https://wa.me/60123456789" style="color: rgba(255,255,255,0.5);">+60 12-345 6789</a></li>
+                        <li>📞 Tel: 03-1234 5678</li>
+                        <li>📧: hello@alqalam.my</li>
+                        <li>📍 No. 123, Jalan Masjid,<br>Shah Alam, Selangor</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Al-Qalam Digital. Hak Cipta Terpelihara.</span>
+                <span class="payment-icons">💳 🏦 📱</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/60123456789?text=Salam%2C%20saya%20berminat%20dengan%20Al-Qalam%20Pen" class="whatsapp-float" title="Chat WhatsApp" id="waFloat">💬</a>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const target = new Date(now);
+            target.setDate(target.getDate() + 8);
+            target.setHours(23, 59, 59, 0);
+            const diff = target - now;
+            if (diff <= 0) return;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('secs').textContent = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Mobile menu
+        function toggleMenu() {
+            const links = document.getElementById('navLinks');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // FAQ toggle
+        function toggleFaq(n) {
+            const el = document.getElementById('faq' + n);
+            const btn = el.previousElementSibling;
+            const isOpen = el.classList.contains('open');
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-question span').forEach(s => s.textContent = '+');
+            if (!isOpen) {
+                el.classList.add('open');
+                btn.querySelector('span').textContent = '−';
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Close mobile menu
+                document.getElementById('navLinks').style.display = 'none';
+            });
+        });
+
+        // ===== CONFIGURATION =====
+        // Ganti nombor WhatsApp di bawah ini dengan nombor anda:
+        // Format: 60123456789 (tanpa tanda + atau -)
+        const WA_NUMBER = '60123456789';
+
+        // Ganti semua link WhatsApp secara automatik
+        function updateWhatsAppLinks() {
+            const links = document.querySelectorAll('a[href*="wa.me"]');
+            links.forEach(link => {
+                const url = new URL(link.href);
+                url.pathname = '/';
+                url.searchParams.set('phone', WA_NUMBER);
+                link.href = url.toString();
+            });
+        }
+        // Untuk guna: tukar WA_NUMBER kat atas kepada nombor anda,
+        // dan semua butang akan auto kemaskini.
+        // Atau boleh terus edit butang satu-satu di bahagian HTML atas.
+    </script>
+</body>
+</html>
